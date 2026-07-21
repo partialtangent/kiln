@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: registry-proxy
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    matchLabels:
+      app: kiln-registry-proxy
+  template:
+    metadata:
+      labels:
+        app: kiln-registry-proxy
+    spec:
+      {{- with .Values.registry.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: proxy
+          image: alpine/socat
+          args:
+            - "TCP-LISTEN:{{ .Values.registry.port }},fork,reuseaddr"
+            - "TCP:registry.{{ .Release.Namespace }}.svc.cluster.local:5000"
+          ports:
+            - containerPort: {{ .Values.registry.port }}
+              hostPort: {{ .Values.registry.port }}
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.registry.port }}
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 16Mi
+            limits:
+              memory: 32Mi

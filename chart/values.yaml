@@ -1,0 +1,24 @@
+controller:
+  image: ghcr.io/partialtangent/kiln
+  tag: latest
+  annotations: {}
+  nodeSelector: {}
+  tolerations: []
+  resources:
+    requests:
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+
+registry:
+  storage: 10Gi
+  storageClass: ""
+  port: 5000
+  annotations: {}
+  nodeSelector: {}
+  tolerations: []
+  resources:
+    requests:
+      memory: 64Mi
+    limits:
+      memory: 256Mi

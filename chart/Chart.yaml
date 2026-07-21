@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kiln
+description: In-cluster image builder and registry for Kubernetes
+version: 1.0.0
+appVersion: "1.0.0"
+type: application
